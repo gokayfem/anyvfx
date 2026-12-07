@@ -1,0 +1,10 @@
+{
+  "name": "anyvfx",
+  "version": "1.0.0",
+  "description": "Recreate short VFX clips as single-pass WebGL2 shaders with measured comparisons.",
+  "author": { "name": "gokayfem" },
+  "homepage": "https://github.com/gokayfem/anyvfx",
+  "repository": "https://github.com/gokayfem/anyvfx",
+  "license": "MIT",
+  "skills": "."
+}

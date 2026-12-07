@@ -29,7 +29,7 @@ if __name__ == "__main__":
         sys.exit(__doc__)
     if not 1 <= loops <= 20:
         sys.exit("loops: between 1 and 20")
-    ffmpeg = shutil.which("ffmpeg")
+    ffmpeg = os.environ.get("ANYVFX_FFMPEG") or shutil.which("ffmpeg")
     if not ffmpeg:
         sys.exit("ffmpeg not found on the PATH")
     m = meta(d)

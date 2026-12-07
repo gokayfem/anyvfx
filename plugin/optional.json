@@ -1,0 +1,11 @@
+{
+  "ffmpeg": "imageio-ffmpeg==0.6.0",
+  "glslang": {
+    "version": "16.7.0",
+    "assets": {
+      "darwin": ["macos-universal", "3836a71b3061ae97774564322bf02076d09aa1442cfad8ca304e50c31380ecfd"],
+      "linux": ["linux-x86_64", "ee144a7353953a92ab4f80847d352697fb5124b0b103a912ea6b005083f7d1ef"],
+      "win32": ["windows-x86_64", "33ac52645145fe2f31f4d7bd451d9b5b8843a38d43efb8945aab49cc9fe28ae1"]
+    }
+  }
+}

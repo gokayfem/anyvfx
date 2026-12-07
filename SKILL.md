@@ -8,6 +8,7 @@ description: >-
   shader, or asks to match, port or recreate an animated effect procedurally. Not for writing a shader from a text
   brief alone (use shader-skills for that), and not for video longer than a few seconds.
 license: MIT
+argument-hint: '"input.gif" "project/work folder"'
 ---
 
 # AnyVFX: one clip to one shader
@@ -35,7 +36,34 @@ flowchart LR
   H --> I[Check the motion, publish again]
 ```
 
-All commands run from the repository root with the project's Python (`python` below; see README, Quick start).
+## Run the tools
+
+With the Claude Code plugin installed, invoke `/anyvfx:anyvfx "input.gif" "work folder"` from the user's project.
+The invocation arguments are $ARGUMENTS. Ask for any missing input or destination. Resolve local paths from the
+user's project and keep the clip folder, editable source, and all outputs there. Do not put project work in the
+plugin install directory or its data directory.
+
+In plugin mode, use the following launcher with the paths expanded by Claude Code. Run `setup` on the first use.
+Setup downloads Python, pinned packages and Playwright Chromium to the plugin data directory. Translate each
+`python tools/NAME.py <clip> …` below to this launcher followed by `NAME "<clip>" …`, and keep each path in its
+own quoted argument. Keep the project as the current directory.
+
+```bash
+sh "${CLAUDE_PLUGIN_ROOT}/plugin/run.sh" "${CLAUDE_PLUGIN_DATA}" setup
+sh "${CLAUDE_PLUGIN_ROOT}/plugin/run.sh" "${CLAUDE_PLUGIN_DATA}" new "work folder" "input.gif"
+```
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "${CLAUDE_PLUGIN_ROOT}/plugin/run.ps1" "${CLAUDE_PLUGIN_DATA}" setup
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "${CLAUDE_PLUGIN_ROOT}/plugin/run.ps1" "${CLAUDE_PLUGIN_DATA}" new "work folder" "input.gif"
+```
+
+Read supporting files and examples relative to `${CLAUDE_PLUGIN_ROOT}` in plugin mode. The bundled shader rules
+are in `${CLAUDE_PLUGIN_ROOT}/vendor/shader-skills/skills/shader-art-coding/SKILL.md`. Use the launcher with
+`search <words>` for library lookups. Add `--capture` or `--validate` to `setup` if the user asks for the
+managed FFmpeg capture or glslang validation. The [plugin guide](docs/claude-code.md) lists OS prerequisites.
+
+For a manual checkout, run the commands below from the repository root with its Python (see README, Quick start).
 `<clip>` is the clip's work folder, for example `work/my-clip`.
 
 ## What never to claim
