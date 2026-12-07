@@ -34,7 +34,7 @@ plugin data directory, with a separate runtime for each plugin version. Setup do
 install or a shader-skills checkout. Later runs use those local dependencies. Rendering uses an offline Chromium
 context. A local GIF needs no network access after setup. An HTTPS input is downloaded only when requested.
 
-- **macOS, Apple silicon or Intel.** The launcher uses the system shell, curl, tar and shasum. Chromium must be
+- **macOS 14 or later, Apple silicon or Intel.** The launcher uses the system shell, curl, tar and shasum. Chromium must be
   able to use ANGLE/Metal. The published example measurements were made on Apple silicon.
 - **Ubuntu 24.04 x64.** The launcher needs a POSIX shell, curl, tar and shasum. On a minimal Linux system,
   Chromium also needs [Playwright's OS libraries](https://playwright.dev/python/docs/browsers#install-system-dependencies).
