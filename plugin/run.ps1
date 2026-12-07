@@ -1,5 +1,7 @@
 # First-use bootstrap for Windows 11 x64. Use -File to pass paths as separate arguments.
 $ErrorActionPreference = 'Stop'
+# PowerShell 7 hosts can pass a module path that omits Windows PowerShell's built-in modules.
+$env:PSModulePath = [IO.Path]::Combine($PSHOME, 'Modules') + [IO.Path]::PathSeparator + $env:PSModulePath
 if ($args.Count -lt 2) {
     throw 'Usage: powershell -File run.ps1 ABSOLUTE_PLUGIN_DATA_DIRECTORY setup|TOOL [args...]'
 }
@@ -27,10 +29,10 @@ if (!(Test-Path -LiteralPath (Join-Path $runtime 'ready')) -or !(Test-Path -Lite
             $archive = Join-Path $temp $asset
             & curl.exe --fail --silent --show-error --location --retry 2 "https://github.com/astral-sh/uv/releases/download/$uvVersion/$asset" -o $archive
             if ($LASTEXITCODE -ne 0) { throw "Could not download $asset" }
-            if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $sha) {
+            if ((Microsoft.PowerShell.Utility\Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $sha) {
                 throw "Checksum mismatch for $asset"
             }
-            Expand-Archive -LiteralPath $archive -DestinationPath $temp
+            Microsoft.PowerShell.Archive\Expand-Archive -LiteralPath $archive -DestinationPath $temp
             $exe = @(Get-ChildItem -LiteralPath $temp -Filter uv.exe -Recurse -File)
             if ($exe.Count -ne 1) { throw "Unexpected contents in $asset" }
             try { [IO.File]::Move($exe[0].FullName, $uv) }
