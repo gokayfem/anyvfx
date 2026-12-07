@@ -31,7 +31,20 @@ comparison GIF, and `compare.html`: the reference beside the shader running live
 
 **Status: experiments.** Four clips, all square, twelve frames each. Read "What it does not do" before relying on it.
 
-## Quick start
+## Install in Claude Code
+
+Open Claude Code in your project and run the following, then choose an install scope.
+
+```text
+/plugin install anyvfx --marketplace gokayfem/anyvfx
+/anyvfx:anyvfx "input.gif" "work/my clip"
+```
+
+The plugin bundles the shader library and provisions Python, the pinned packages and Chromium on first use. Your
+inputs and outputs stay in your project. See the [Claude Code plugin guide](docs/claude-code.md) for shell install
+commands, Windows setup, optional tools, updates and migration.
+
+## Quick start for a manual checkout
 
 You need:
 - Python 3.9 or newer. [ffmpeg](https://ffmpeg.org/) only if you want the 60 fps capture (`tools/capture.py`).
@@ -115,8 +128,9 @@ error, and the notes say so where they did.
 - **The light map is measured from the reference.** Each shader carries a small grid of colour gains (63 to 289
   grid points) fitted to one frame. Everything finer than that grid is procedural.
 - **Square clips of about a dozen frames.** That is all it has been run on. Other shapes are untested.
-- **macOS on Apple silicon.** That is where the renders and error numbers were made. The renderer asks for software
-  WebGL elsewhere; that path is untested. `compare.html` was checked in Chromium only.
+- **macOS on Apple silicon.** That is where the example renders and error numbers were made. The renderer asks for
+  software WebGL elsewhere. Plugin CI exercises the fallback on a tiny clip, and the full examples have yet to be
+  characterized there. `compare.html` was checked in Chromium only.
 - **The motion was reviewed at the clip's frame rate**, about 8 fps. Whether the shake and flow feel right at 60 fps
   was judged by eye, and for examples 03 and 04 the last changes were checked on stills only.
 - **It needs a person.** Every example went through rounds of "this looks wrong, fix that".

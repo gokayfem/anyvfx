@@ -223,9 +223,9 @@ def main() -> None:
             f"- Peak-activity frame: f{int(diff1.argmax()) + 1:02d}", ""]
 
     q = frames[0].quantize(8, method=Image.Quantize.MEDIANCUT)
-    pal = np.array(q.getpalette()[:24]).reshape(8, 3)
-    cnt = np.bincount(np.asarray(q).ravel(), minlength=8)
-    out += ["## Palette of f01 (8 colours, by area)", ""]
+    pal = np.array(q.getpalette()[:24]).reshape(-1, 3)
+    cnt = np.bincount(np.asarray(q).ravel(), minlength=len(pal))
+    out += ["## Palette of f01 (up to 8 colours, by area)", ""]
     out += [f"- rgb({r}, {g}, {b})  {100 * c / cnt.sum():.0f}%" for (r, g, b), c in sorted(zip(pal.tolist(), cnt.tolist()), key=lambda t: -t[1])]
 
     out += ["", "## Vertical ramps of f01 (rgb at x = 12%, 50%, 88%)", "", "| y | left | centre | right |", "|---|---|---|---|"]

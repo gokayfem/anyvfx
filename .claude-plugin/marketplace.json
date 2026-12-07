@@ -1,0 +1,16 @@
+{
+  "name": "anyvfx",
+  "owner": {
+    "name": "gokayfem"
+  },
+  "plugins": [
+    {
+      "name": "anyvfx",
+      "source": "./",
+      "description": "Recreate short VFX clips as single-pass WebGL2 shaders with measured comparisons."
+    }
+  ],
+  "metadata": {
+    "description": "Official AnyVFX plugin for Claude Code."
+  }
+}
